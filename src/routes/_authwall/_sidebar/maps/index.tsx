@@ -1,3 +1,7 @@
+import { MapList } from '#/features/maps/map-list'
+import { getOwnMapsQuery } from '#/server/maps/get-own'
+import { Toaster } from '#/components/ui/sonner'
+import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_authwall/_sidebar/maps/')({
@@ -5,5 +9,12 @@ export const Route = createFileRoute('/_authwall/_sidebar/maps/')({
 })
 
 function RouteComponent() {
-  return <div>Hello "/_authwall/_sidebar/maps"!</div>
+  const { data: maps } = useQuery(getOwnMapsQuery)
+
+  return (
+    <>
+      <MapList maps={maps ?? []} />
+      <Toaster />
+    </>
+  )
 }
