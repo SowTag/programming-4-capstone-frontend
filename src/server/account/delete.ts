@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { authenticatedFetch } from '../session/authenticated-fetch'
-import result, { type GenericError, type Result } from '#/lib/result'
+import result from '#/lib/result'
+import type {GenericError, Result} from '#/lib/result';
 
 export const deleteOwnAccount = createServerFn({ method: 'POST' }).handler(
   async (): Promise<Result<null, GenericError>> => {

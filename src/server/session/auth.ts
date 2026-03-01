@@ -20,7 +20,10 @@ export const login = createServerFn({ method: 'POST' })
     const response = await req.json()
 
     if (!req.ok) {
-      return Result.fail({ title: 'Login failed', description: response.error?.message ?? 'Please try again.' })
+      return Result.fail({
+        title: 'Login failed',
+        description: response.error?.message ?? 'Please try again.',
+      })
     }
 
     const session = await useAppSession()
@@ -45,7 +48,10 @@ export const signup = createServerFn({ method: 'POST' })
     const response = await req.json().catch(() => null)
 
     if (!req.ok) {
-      return Result.fail({ title: 'Signup failed', description: response?.error?.message ?? 'Something went wrong.' })
+      return Result.fail({
+        title: 'Signup failed',
+        description: response?.error?.message ?? 'Something went wrong.',
+      })
     }
 
     const loginReq = await fetch(env.API_BASE_URL + '/api/auth/login', {
@@ -59,7 +65,11 @@ export const signup = createServerFn({ method: 'POST' })
     const loginRes = await loginReq.json().catch(() => null)
 
     if (!loginReq.ok) {
-      return Result.fail({ title: 'Login failed', description: loginRes?.error?.message ?? 'Account created but failed to log in.' })
+      return Result.fail({
+        title: 'Login failed',
+        description:
+          loginRes?.error?.message ?? 'Account created but failed to log in.',
+      })
     }
 
     const session = await useAppSession()

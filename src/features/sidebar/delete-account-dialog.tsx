@@ -14,7 +14,8 @@ import type { GenericError } from '#/lib/result'
 import { deleteOwnAccount } from '#/server/account/delete'
 import { useNavigate } from '@tanstack/react-router'
 import { AlertCircleIcon } from 'lucide-react'
-import { useEffect, useState, type ComponentProps } from 'react'
+import { useEffect, useState  } from 'react'
+import type {ComponentProps} from 'react';
 import { toast, Toaster } from 'sonner'
 
 export function DeleteAccountDialog(props: ComponentProps<typeof AlertDialog>) {

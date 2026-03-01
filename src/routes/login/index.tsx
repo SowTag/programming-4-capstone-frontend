@@ -11,17 +11,20 @@ import { Kbd, KbdGroup } from '#/components/ui/kbd'
 import { Spinner } from '#/components/ui/spinner'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs'
 import {
-  ErrorAlert,
-  type ErrorMessage,
+  ErrorAlert
+  
 } from '#/features/auth/components/error-alert'
+import type {ErrorMessage} from '#/features/auth/components/error-alert';
 import {
-  LoginForm,
-  type LoginFormData,
+  LoginForm
+  
 } from '#/features/auth/components/login-form'
+import type {LoginFormData} from '#/features/auth/components/login-form';
 import {
-  SignupForm,
-  type SignupFormData,
+  SignupForm
+  
 } from '#/features/auth/components/signup-form'
+import type {SignupFormData} from '#/features/auth/components/signup-form';
 import { login, signup } from '#/server/session/auth'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
@@ -35,19 +38,19 @@ function RouteComponent() {
   const [activeTab, setActiveTab] = useState<'login' | 'signup'>('signup')
   const [errorMessage, setErrorMessage] = useState<ErrorMessage>(null)
 
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   async function handleLoginSubmit({ username, password }: LoginFormData) {
     setIsSubmitting(true)
     setErrorMessage(null)
 
     try {
-      const result = await login({ data: { username, password } });
+      const result = await login({ data: { username, password } })
 
       if (!result.ok) {
         setErrorMessage({
           title: result.error.title,
-          description: result.error.description
+          description: result.error.description,
         })
 
         return
@@ -57,7 +60,7 @@ function RouteComponent() {
     } catch (e) {
       setErrorMessage({
         title: 'Unexpected error',
-        description: `Some unexpected error happened: ${e}`
+        description: `Some unexpected error happened: ${e}`,
       })
     } finally {
       setIsSubmitting(false)

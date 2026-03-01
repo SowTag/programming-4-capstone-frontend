@@ -1,6 +1,7 @@
 import { Field, FieldError, FieldLabel } from '#/components/ui/field'
 import { Input } from '#/components/ui/input'
-import { useStore, type AnyFieldApi } from '@tanstack/react-form'
+import { useStore  } from '@tanstack/react-form'
+import type {AnyFieldApi} from '@tanstack/react-form';
 import { EyeOff, Eye } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { calculatePasswordEntropy } from './auth-form-utils'
@@ -55,9 +56,7 @@ export function PasswordInput({
           type="button"
           onClick={() => setIsPasswordReadable((prev) => !prev)}
           className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-          tabIndex={-1
-
-          }
+          tabIndex={-1}
           aria-label={isPasswordReadable ? 'Hide password' : 'Show password'}
         >
           {isPasswordReadable ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -65,7 +64,9 @@ export function PasswordInput({
       </div>
       {showEntropy && entropy !== null && (
         <Progress value={entropy} max={80}>
-          <ProgressLabel className={'flex items-center gap-2'}>Entropy <EntropyHoverCard /></ProgressLabel>
+          <ProgressLabel className={'flex items-center gap-2'}>
+            Entropy <EntropyHoverCard />
+          </ProgressLabel>
           <ProgressValue>
             {(_, value) => (value !== null ? `${value.toFixed(2)} bits` : null)}
           </ProgressValue>

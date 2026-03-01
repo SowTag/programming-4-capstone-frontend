@@ -14,7 +14,8 @@ import type { GenericError } from '#/lib/result'
 import { logout } from '#/server/account/logout'
 import { useNavigate } from '@tanstack/react-router'
 import { AlertCircleIcon } from 'lucide-react'
-import { useEffect, useState, type ComponentProps } from 'react'
+import { useEffect, useState  } from 'react'
+import type {ComponentProps} from 'react';
 
 export function LogoutDialog(props: ComponentProps<typeof AlertDialog>) {
   const [isLoggingOut, setIsLoggingOut] = useState(false)

@@ -13,27 +13,27 @@ import { useAppSession } from './cookies'
  * @returns       The raw `Response` object.
  */
 export async function authenticatedFetch(
-    path: string,
-    init: RequestInit = {},
+  path: string,
+  init: RequestInit = {},
 ): Promise<Response> {
-    const session = await useAppSession()
-    const token = session.data.token
+  const session = await useAppSession()
+  const token = session.data.token
 
-    const headers = new Headers(init.headers)
+  const headers = new Headers(init.headers)
 
-    if (token) {
-        headers.set('Authorization', `Bearer ${token}`)
-    }
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`)
+  }
 
-    const response = await fetch(env.API_BASE_URL + path, {
-        ...init,
-        headers,
-    })
+  const response = await fetch(env.API_BASE_URL + path, {
+    ...init,
+    headers,
+  })
 
-    if (response.status === 401) {
-        await session.clear()
-        throw redirect({ to: '/login' })
-    }
+  if (response.status === 401) {
+    await session.clear()
+    throw redirect({ to: '/login' })
+  }
 
-    return response
+  return response
 }

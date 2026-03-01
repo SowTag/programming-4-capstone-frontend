@@ -41,7 +41,7 @@ export function NotFound() {
             src="/notfound.png"
             alt="Michael Scott when he doesn't found something."
           />
-          <Link to="/" className='w-full *:w-full'>
+          <Link to="/" className="w-full *:w-full">
             <Button>
               <Undo2Icon />
               Go home

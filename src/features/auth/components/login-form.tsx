@@ -13,33 +13,41 @@ const schema = z.object({
 export type LoginFormData = z.infer<typeof schema>
 
 type LoginFormProps = Omit<ComponentProps<'form'>, 'onSubmit'> & {
-  onValidSubmit: (data: LoginFormData) => Promise<void> | void;
+  onValidSubmit: (data: LoginFormData) => Promise<void> | void
 }
 
 export function LoginForm({ onValidSubmit, ...props }: LoginFormProps) {
   const form = useForm({
     defaultValues: {
       username: '',
-      password: ''
+      password: '',
     },
     validators: {
       onSubmit: schema,
     },
-    onSubmit: async c => {
-      await onValidSubmit(c.value);
-    }
+    onSubmit: async (c) => {
+      await onValidSubmit(c.value)
+    },
   })
 
   const handleFormSubmit = (e: SubmitEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    form.handleSubmit();
+    e.preventDefault()
+    e.stopPropagation()
+    form.handleSubmit()
   }
 
-  return <form {...props} onSubmit={handleFormSubmit}>
-    <FieldGroup>
-      <form.Field name='username' children={(field) => <UsernameInput field={field} />} />
-      <form.Field name='password' children={(field) => <PasswordInput field={field} />} />
-    </FieldGroup>
-  </form>
+  return (
+    <form {...props} onSubmit={handleFormSubmit}>
+      <FieldGroup>
+        <form.Field
+          name="username"
+          children={(field) => <UsernameInput field={field} />}
+        />
+        <form.Field
+          name="password"
+          children={(field) => <PasswordInput field={field} />}
+        />
+      </FieldGroup>
+    </form>
+  )
 }

@@ -8,14 +8,20 @@ import {
   DialogHeader,
   DialogTitle,
 } from '#/components/ui/dialog'
-import { Field, FieldError, FieldGroup, FieldLabel } from '#/components/ui/field'
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from '#/components/ui/field'
 import { Input } from '#/components/ui/input'
 import { Spinner } from '#/components/ui/spinner'
 import type { GenericError } from '#/lib/result'
 import { updateOwnAccount } from '#/server/account/update'
 import { useForm, useStore } from '@tanstack/react-form'
 import { AlertCircleIcon, CheckIcon } from 'lucide-react'
-import { useEffect, useState, type ComponentProps, type FormEvent } from 'react'
+import { useEffect, useState   } from 'react'
+import type {ComponentProps, FormEvent} from 'react';
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -25,14 +31,14 @@ const schema = z
     password: z.string(),
     confirmPassword: z.string(),
   })
-  .refine(
-    (data) => !data.password || data.password === data.confirmPassword,
-    { message: 'Passwords do not match', path: ['confirmPassword'] },
-  )
-  .refine(
-    (data) => data.username.length > 0 || data.password.length > 0,
-    { message: 'Please fill in at least one field to update', path: ['username'] },
-  )
+  .refine((data) => !data.password || data.password === data.confirmPassword, {
+    message: 'Passwords do not match',
+    path: ['confirmPassword'],
+  })
+  .refine((data) => data.username.length > 0 || data.password.length > 0, {
+    message: 'Please fill in at least one field to update',
+    path: ['username'],
+  })
 
 export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
   const [error, setError] = useState<GenericError | null>(null)
@@ -111,7 +117,8 @@ export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
             <form.Field
               name="username"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>New username</FieldLabel>
@@ -126,7 +133,9 @@ export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
                       placeholder="@username"
                       autoComplete="username"
                     />
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 )
               }}
@@ -135,7 +144,8 @@ export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
             <form.Field
               name="password"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>New password</FieldLabel>
@@ -151,7 +161,9 @@ export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
                       placeholder="••••••••"
                       autoComplete="new-password"
                     />
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 )
               }}
@@ -160,10 +172,13 @@ export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
             <form.Field
               name="confirmPassword"
               children={(field) => {
-                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel htmlFor={field.name}>Confirm new password</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>
+                      Confirm new password
+                    </FieldLabel>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -176,7 +191,9 @@ export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
                       placeholder="••••••••"
                       autoComplete="new-password"
                     />
-                    {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
                   </Field>
                 )
               }}

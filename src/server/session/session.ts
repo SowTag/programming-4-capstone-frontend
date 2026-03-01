@@ -1,21 +1,25 @@
-import { createServerFn } from "@tanstack/react-start";
-import { useAppSession } from "./cookies";
-import { redirect } from "@tanstack/react-router";
+import { createServerFn } from '@tanstack/react-start'
+import { useAppSession } from './cookies'
+import { redirect } from '@tanstack/react-router'
 
-export const ensureSession = createServerFn({ method: 'GET' }).handler(async() => {
+export const ensureSession = createServerFn({ method: 'GET' }).handler(
+  async () => {
     if (!(await isLoggedIn())) {
-        throw redirect({ to: '/login' });
+      throw redirect({ to: '/login' })
     }
-})
+  },
+)
 
-export const isLoggedIn = createServerFn({ method: 'GET' }).handler(async() => {
-    const session = await useAppSession();
+export const isLoggedIn = createServerFn({ method: 'GET' }).handler(
+  async () => {
+    const session = await useAppSession()
 
     if (!session.data.token) {
-        return false;
+      return false
     }
 
     // TODO: decode the token and check expiry
 
-    return true;
-})
+    return true
+  },
+)

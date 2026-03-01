@@ -33,7 +33,7 @@ export function CurrentUserSidebarFooter() {
 
   const [currentDialog, setCurrentDialog] = useState<CurrentDialog>(null)
 
-    const closeDialogs = () => setCurrentDialog(null)
+  const closeDialogs = () => setCurrentDialog(null)
 
   return (
     <>
@@ -54,7 +54,9 @@ export function CurrentUserSidebarFooter() {
               <DropdownMenuGroup>
                 <DropdownMenuLabel>Profile</DropdownMenuLabel>
 
-                <DropdownMenuItem onClick={() => setCurrentDialog('update-profile')}>
+                <DropdownMenuItem
+                  onClick={() => setCurrentDialog('update-profile')}
+                >
                   <PencilIcon />
                   Update your profile
                 </DropdownMenuItem>
@@ -65,11 +67,17 @@ export function CurrentUserSidebarFooter() {
               <DropdownMenuGroup>
                 <DropdownMenuLabel>Account</DropdownMenuLabel>
 
-                <DropdownMenuItem className={'text-destructive'} onClick={() => setCurrentDialog('logout')}>
+                <DropdownMenuItem
+                  className={'text-destructive'}
+                  onClick={() => setCurrentDialog('logout')}
+                >
                   <LogOutIcon />
                   Log out
                 </DropdownMenuItem>
-                <DropdownMenuItem className={'text-destructive'} onClick={() => setCurrentDialog('delete-account')}>
+                <DropdownMenuItem
+                  className={'text-destructive'}
+                  onClick={() => setCurrentDialog('delete-account')}
+                >
                   <TrashIcon />
                   Delete your account
                 </DropdownMenuItem>
@@ -79,11 +87,18 @@ export function CurrentUserSidebarFooter() {
         </SidebarMenuItem>
       </SidebarMenu>
 
-      <UpdateProfileDialog open={currentDialog === 'update-profile'} onOpenChange={open => !open && closeDialogs()} />
-    <LogoutDialog open={currentDialog === 'logout'} onOpenChange={open => !open && closeDialogs()} />
-    <DeleteAccountDialog open={currentDialog === 'delete-account'} onOpenChange={open => !open && closeDialogs()} />
-
-    
+      <UpdateProfileDialog
+        open={currentDialog === 'update-profile'}
+        onOpenChange={(open) => !open && closeDialogs()}
+      />
+      <LogoutDialog
+        open={currentDialog === 'logout'}
+        onOpenChange={(open) => !open && closeDialogs()}
+      />
+      <DeleteAccountDialog
+        open={currentDialog === 'delete-account'}
+        onOpenChange={(open) => !open && closeDialogs()}
+      />
     </>
   )
 }

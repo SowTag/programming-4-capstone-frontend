@@ -4,7 +4,7 @@ import { z } from 'zod'
 export const env = createEnv({
   server: {
     API_BASE_URL: z.url(),
-    SESSION_ID_COOKIE_SECRET: z.string()
+    SESSION_ID_COOKIE_SECRET: z.string(),
   },
 
   /**

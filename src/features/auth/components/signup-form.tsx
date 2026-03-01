@@ -22,7 +22,7 @@ const schema = baseSchema
   })
 
 type SignupFormProps = Omit<ComponentProps<'form'>, 'onSubmit'> & {
-  onValidSubmit: (data: SignupFormData) => Promise<void> | void;
+  onValidSubmit: (data: SignupFormData) => Promise<void> | void
 }
 
 export function SignupForm({ onValidSubmit, ...props }: SignupFormProps) {
@@ -35,23 +35,38 @@ export function SignupForm({ onValidSubmit, ...props }: SignupFormProps) {
     validators: {
       onSubmit: schema,
     },
-    onSubmit: async c => {
-      const { confirmPassword: _, ...data } = c.value;
-      await onValidSubmit(data);
-    }
+    onSubmit: async (c) => {
+      const { confirmPassword: _, ...data } = c.value
+      await onValidSubmit(data)
+    },
   })
 
   const handleFormSubmit = (e: SubmitEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    form.handleSubmit();
+    e.preventDefault()
+    e.stopPropagation()
+    form.handleSubmit()
   }
 
-  return <form {...props} onSubmit={handleFormSubmit}>
-    <FieldGroup>
-      <form.Field name='username' children={(field) => <UsernameInput field={field} showUsernameGenerator />} />
-      <form.Field name='password' children={(field) => <PasswordInput field={field} showEntropy />} />
-      <form.Field name='confirmPassword' children={(field) => <PasswordInput field={field} label="Confirm password" />} />
-    </FieldGroup>
-  </form>
+  return (
+    <form {...props} onSubmit={handleFormSubmit}>
+      <FieldGroup>
+        <form.Field
+          name="username"
+          children={(field) => (
+            <UsernameInput field={field} showUsernameGenerator />
+          )}
+        />
+        <form.Field
+          name="password"
+          children={(field) => <PasswordInput field={field} showEntropy />}
+        />
+        <form.Field
+          name="confirmPassword"
+          children={(field) => (
+            <PasswordInput field={field} label="Confirm password" />
+          )}
+        />
+      </FieldGroup>
+    </form>
+  )
 }
