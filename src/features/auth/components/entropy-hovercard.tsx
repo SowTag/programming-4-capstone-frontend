@@ -14,6 +14,7 @@ export function EntropyHoverCard() {
         render={
           <button
             type="button"
+            tabIndex={-1}
             className="text-muted-foreground hover:text-foreground transition"
             aria-label="What is password entropy?"
           />

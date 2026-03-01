@@ -5,12 +5,21 @@ import z from 'zod'
 import { UsernameInput } from './username-input'
 import { PasswordInput } from './password-input'
 
-const schema = z.object({
-  username: z.string().nonempty('Please provide a username'),
-  password: z.string().nonempty('Please provide a password'),
+const baseSchema = z.object({
+  username: z.string().min(2, 'Username must be at least 2 characters'),
+  password: z.string().min(6, 'Password must be at least 6 characters'),
 })
 
-export type SignupFormData = z.infer<typeof schema>
+export type SignupFormData = z.infer<typeof baseSchema>
+
+const schema = baseSchema
+  .extend({
+    confirmPassword: z.string().min(6, 'Please confirm your password'),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match',
+    path: ['confirmPassword'],
+  })
 
 type SignupFormProps = Omit<ComponentProps<'form'>, 'onSubmit'> & {
   onValidSubmit: (data: SignupFormData) => Promise<void> | void;
@@ -20,13 +29,15 @@ export function SignupForm({ onValidSubmit, ...props }: SignupFormProps) {
   const form = useForm({
     defaultValues: {
       username: '',
-      password: ''
+      password: '',
+      confirmPassword: '',
     },
     validators: {
       onSubmit: schema,
     },
     onSubmit: async c => {
-      await onValidSubmit(c.value);
+      const { confirmPassword: _, ...data } = c.value;
+      await onValidSubmit(data);
     }
   })
 
@@ -38,8 +49,9 @@ export function SignupForm({ onValidSubmit, ...props }: SignupFormProps) {
 
   return <form {...props} onSubmit={handleFormSubmit}>
     <FieldGroup>
-        <form.Field name='username' children={(field) => <UsernameInput field={field} showUsernameGenerator />}/>
-        <form.Field name='password' children={(field) => <PasswordInput field={field} showEntropy />}/>
+      <form.Field name='username' children={(field) => <UsernameInput field={field} showUsernameGenerator />} />
+      <form.Field name='password' children={(field) => <PasswordInput field={field} showEntropy />} />
+      <form.Field name='confirmPassword' children={(field) => <PasswordInput field={field} label="Confirm password" />} />
     </FieldGroup>
   </form>
 }

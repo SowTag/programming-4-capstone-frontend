@@ -6,8 +6,8 @@ import { UsernameInput } from './username-input'
 import { PasswordInput } from './password-input'
 
 const schema = z.object({
-  username: z.string().nonempty('Please provide a username'),
-  password: z.string().nonempty('Please provide a password'),
+  username: z.string().min(2, 'Username must be at least 2 characters'),
+  password: z.string().min(6, 'Password must be at least 6 characters'),
 })
 
 export type LoginFormData = z.infer<typeof schema>
@@ -38,8 +38,8 @@ export function LoginForm({ onValidSubmit, ...props }: LoginFormProps) {
 
   return <form {...props} onSubmit={handleFormSubmit}>
     <FieldGroup>
-        <form.Field name='username' children={(field) => <UsernameInput field={field} />}/>
-        <form.Field name='password' children={(field) => <PasswordInput field={field} />}/>
+      <form.Field name='username' children={(field) => <UsernameInput field={field} />} />
+      <form.Field name='password' children={(field) => <PasswordInput field={field} />} />
     </FieldGroup>
   </form>
 }
