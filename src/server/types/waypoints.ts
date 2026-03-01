@@ -1,5 +1,5 @@
 export type Waypoint = {
-    id: string;
-    x: number;
-    y: number;
+  id: string
+  x: number
+  y: number
 }

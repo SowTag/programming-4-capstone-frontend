@@ -6,14 +6,13 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
-  SidebarMenu,
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-  SidebarRail,
   SidebarTrigger,
 } from '#/components/ui/sidebar'
+import { Separator } from '#/components/ui/separator'
 import { CurrentUserSidebarFooter } from '#/features/sidebar/current-user-footer'
 import { authenticatedFetch } from '#/server/session/authenticated-fetch'
 import { queryOptions, useQuery } from '@tanstack/react-query'
@@ -22,6 +21,7 @@ import {
   Link,
   Outlet,
   useMatchRoute,
+  useMatches,
 } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import {
@@ -55,8 +55,15 @@ const query = queryOptions({
 })
 
 function SidebarLayout() {
-  const { data, error } = useQuery(query)
+  useQuery(query)
   const matchRoute = useMatchRoute()
+  const matches = useMatches()
+
+  // Derive the page title from the deepest matched route's static data
+  const pageTitle = [...matches]
+    .reverse()
+    .find((m) => (m.staticData as { title?: string }).title)
+  const title = (pageTitle?.staticData as { title?: string })?.title
 
   const groups = [
     {
@@ -139,8 +146,19 @@ function SidebarLayout() {
           <CurrentUserSidebarFooter />
         </SidebarFooter>
       </Sidebar>
-      <main className="flex-1">
-        <Outlet />
+      <main className="flex flex-1 flex-col">
+        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
+          <SidebarTrigger />
+          {title && (
+            <>
+              <Separator orientation="vertical" className="h-4" />
+              <h1 className="text-sm font-medium">{title}</h1>
+            </>
+          )}
+        </header>
+        <div className="flex-1 overflow-auto">
+          <Outlet />
+        </div>
       </main>
     </SidebarProvider>
   )

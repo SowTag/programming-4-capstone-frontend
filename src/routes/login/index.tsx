@@ -10,21 +10,12 @@ import {
 import { Kbd, KbdGroup } from '#/components/ui/kbd'
 import { Spinner } from '#/components/ui/spinner'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs'
-import {
-  ErrorAlert
-  
-} from '#/features/auth/components/error-alert'
-import type {ErrorMessage} from '#/features/auth/components/error-alert';
-import {
-  LoginForm
-  
-} from '#/features/auth/components/login-form'
-import type {LoginFormData} from '#/features/auth/components/login-form';
-import {
-  SignupForm
-  
-} from '#/features/auth/components/signup-form'
-import type {SignupFormData} from '#/features/auth/components/signup-form';
+import { ErrorAlert } from '#/features/auth/components/error-alert'
+import type { ErrorMessage } from '#/features/auth/components/error-alert'
+import { LoginForm } from '#/features/auth/components/login-form'
+import type { LoginFormData } from '#/features/auth/components/login-form'
+import { SignupForm } from '#/features/auth/components/signup-form'
+import type { SignupFormData } from '#/features/auth/components/signup-form'
 import { login, signup } from '#/server/session/auth'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'

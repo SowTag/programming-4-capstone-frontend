@@ -1,7 +1,7 @@
 import { Field, FieldError, FieldLabel } from '#/components/ui/field'
 import { Input } from '#/components/ui/input'
-import { useStore  } from '@tanstack/react-form'
-import type {AnyFieldApi} from '@tanstack/react-form';
+import { useStore } from '@tanstack/react-form'
+import type { AnyFieldApi } from '@tanstack/react-form'
 import { EyeOff, Eye } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { calculatePasswordEntropy } from './auth-form-utils'

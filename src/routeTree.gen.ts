@@ -14,6 +14,7 @@ import { Route as LoginIndexRouteImport } from './routes/login/index'
 import { Route as AuthwallIndexRouteImport } from './routes/_authwall/index'
 import { Route as AuthwallSidebarRouteImport } from './routes/_authwall/_sidebar'
 import { Route as AuthwallSidebarMapsIndexRouteImport } from './routes/_authwall/_sidebar/maps/index'
+import { Route as AuthwallSidebarAlgorithmsIndexRouteImport } from './routes/_authwall/_sidebar/algorithms/index'
 
 const AuthwallRoute = AuthwallRouteImport.update({
   id: '/_authwall',
@@ -39,15 +40,23 @@ const AuthwallSidebarMapsIndexRoute =
     path: '/maps/',
     getParentRoute: () => AuthwallSidebarRoute,
   } as any)
+const AuthwallSidebarAlgorithmsIndexRoute =
+  AuthwallSidebarAlgorithmsIndexRouteImport.update({
+    id: '/algorithms/',
+    path: '/algorithms/',
+    getParentRoute: () => AuthwallSidebarRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthwallIndexRoute
   '/login/': typeof LoginIndexRoute
+  '/algorithms/': typeof AuthwallSidebarAlgorithmsIndexRoute
   '/maps/': typeof AuthwallSidebarMapsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AuthwallIndexRoute
   '/login': typeof LoginIndexRoute
+  '/algorithms': typeof AuthwallSidebarAlgorithmsIndexRoute
   '/maps': typeof AuthwallSidebarMapsIndexRoute
 }
 export interface FileRoutesById {
@@ -56,19 +65,21 @@ export interface FileRoutesById {
   '/_authwall/_sidebar': typeof AuthwallSidebarRouteWithChildren
   '/_authwall/': typeof AuthwallIndexRoute
   '/login/': typeof LoginIndexRoute
+  '/_authwall/_sidebar/algorithms/': typeof AuthwallSidebarAlgorithmsIndexRoute
   '/_authwall/_sidebar/maps/': typeof AuthwallSidebarMapsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login/' | '/maps/'
+  fullPaths: '/' | '/login/' | '/algorithms/' | '/maps/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/maps'
+  to: '/' | '/login' | '/algorithms' | '/maps'
   id:
     | '__root__'
     | '/_authwall'
     | '/_authwall/_sidebar'
     | '/_authwall/'
     | '/login/'
+    | '/_authwall/_sidebar/algorithms/'
     | '/_authwall/_sidebar/maps/'
   fileRoutesById: FileRoutesById
 }
@@ -114,14 +125,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthwallSidebarMapsIndexRouteImport
       parentRoute: typeof AuthwallSidebarRoute
     }
+    '/_authwall/_sidebar/algorithms/': {
+      id: '/_authwall/_sidebar/algorithms/'
+      path: '/algorithms'
+      fullPath: '/algorithms/'
+      preLoaderRoute: typeof AuthwallSidebarAlgorithmsIndexRouteImport
+      parentRoute: typeof AuthwallSidebarRoute
+    }
   }
 }
 
 interface AuthwallSidebarRouteChildren {
+  AuthwallSidebarAlgorithmsIndexRoute: typeof AuthwallSidebarAlgorithmsIndexRoute
   AuthwallSidebarMapsIndexRoute: typeof AuthwallSidebarMapsIndexRoute
 }
 
 const AuthwallSidebarRouteChildren: AuthwallSidebarRouteChildren = {
+  AuthwallSidebarAlgorithmsIndexRoute: AuthwallSidebarAlgorithmsIndexRoute,
   AuthwallSidebarMapsIndexRoute: AuthwallSidebarMapsIndexRoute,
 }
 

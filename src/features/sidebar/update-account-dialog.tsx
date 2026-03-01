@@ -20,8 +20,8 @@ import type { GenericError } from '#/lib/result'
 import { updateOwnAccount } from '#/server/account/update'
 import { useForm, useStore } from '@tanstack/react-form'
 import { AlertCircleIcon, CheckIcon } from 'lucide-react'
-import { useEffect, useState   } from 'react'
-import type {ComponentProps, FormEvent} from 'react';
+import { useEffect, useState } from 'react'
+import type { ComponentProps, FormEvent } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
