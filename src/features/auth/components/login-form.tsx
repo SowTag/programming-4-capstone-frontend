@@ -1,0 +1,45 @@
+import { FieldGroup } from '#/components/ui/field'
+import { useForm } from '@tanstack/react-form'
+import type { ComponentProps, SubmitEvent } from 'react'
+import z from 'zod'
+import { UsernameInput } from './username-input'
+import { PasswordInput } from './password-input'
+
+const schema = z.object({
+  username: z.string().nonempty('Please provide a username'),
+  password: z.string().nonempty('Please provide a password'),
+})
+
+export type LoginFormData = z.infer<typeof schema>
+
+type LoginFormProps = Omit<ComponentProps<'form'>, 'onSubmit'> & {
+  onValidSubmit: (data: LoginFormData) => Promise<void> | void;
+}
+
+export function LoginForm({ onValidSubmit, ...props }: LoginFormProps) {
+  const form = useForm({
+    defaultValues: {
+      username: '',
+      password: ''
+    },
+    validators: {
+      onSubmit: schema,
+    },
+    onSubmit: async c => {
+      await onValidSubmit(c.value);
+    }
+  })
+
+  const handleFormSubmit = (e: SubmitEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    form.handleSubmit();
+  }
+
+  return <form {...props} onSubmit={handleFormSubmit}>
+    <FieldGroup>
+        <form.Field name='username' children={(field) => <UsernameInput field={field} />}/>
+        <form.Field name='password' children={(field) => <PasswordInput field={field} />}/>
+    </FieldGroup>
+  </form>
+}
