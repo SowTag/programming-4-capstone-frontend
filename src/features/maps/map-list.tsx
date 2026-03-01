@@ -9,6 +9,7 @@ import {
   ClockIcon,
   CalendarIcon,
   RefreshCwIcon,
+  TrashIcon,
 } from 'lucide-react'
 
 import { Button } from '#/components/ui/button'
@@ -31,6 +32,17 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '#/components/ui/dialog'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '#/components/ui/alert-dialog'
 import { Field, FieldLabel, FieldError } from '#/components/ui/field'
 import {
   Empty,
@@ -46,6 +58,7 @@ import {
   TooltipTrigger,
 } from '#/components/ui/tooltip'
 import { createMap } from '#/server/maps/create'
+import { deleteMap } from '#/server/maps/delete'
 import type { MapList as MapListType } from '#/server/types/maps'
 
 const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
@@ -200,16 +213,84 @@ export function MapList({
 }
 
 function MapCard({ map }: { map: MapListType }) {
+  const queryClient = useQueryClient()
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  async function handleDelete(e: React.MouseEvent) {
+    e.preventDefault()
+    e.stopPropagation()
+
+    setIsDeleting(true)
+    try {
+      const result = await deleteMap({ data: { id: map.id } })
+
+      if (!result.ok) {
+        toast.error(result.error.title, {
+          description: result.error.description,
+        })
+        return
+      }
+
+      toast.success('Map deleted', {
+        description: `"${map.name}" has been removed.`,
+      })
+      await queryClient.invalidateQueries({ queryKey: ['maps', 'own'] })
+    } catch {
+      toast.error('Something went wrong', {
+        description: 'Please try again.',
+      })
+    } finally {
+      setIsDeleting(false)
+    }
+  }
+
   return (
     <Card
       size="sm"
-      className="group/map-card cursor-pointer transition-all duration-200 hover:ring-primary/30 hover:shadow-md"
+      className="group/map-card cursor-pointer transition-all duration-200 hover:ring-primary/30 hover:shadow-md relative"
       onClick={() => {
         window.location.href = `/maps/${map.id}`
       }}
     >
+      <AlertDialog>
+        <div className="absolute top-2 right-2 opacity-0 group-hover/map-card:opacity-100 transition-opacity">
+          <AlertDialogTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <TrashIcon />
+                <span className="sr-only">Delete map</span>
+              </Button>
+            }
+          />
+        </div>
+        <AlertDialogContent onClick={(e) => e.stopPropagation()}>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Map</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete &quot;{map.name}&quot;? This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={handleDelete}
+              disabled={isDeleting}
+            >
+              {isDeleting ? <Spinner /> : null}
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 pr-8">
           <MapIcon className="size-4 text-primary shrink-0" />
           <span className="truncate">{map.name}</span>
         </CardTitle>
