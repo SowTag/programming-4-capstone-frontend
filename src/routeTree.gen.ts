@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthwallRouteImport } from './routes/_authwall'
 import { Route as LoginIndexRouteImport } from './routes/login/index'
 import { Route as AuthwallIndexRouteImport } from './routes/_authwall/index'
+import { Route as AuthwallSidebarRouteImport } from './routes/_authwall/_sidebar'
+import { Route as AuthwallSidebarMapsIndexRouteImport } from './routes/_authwall/_sidebar/maps/index'
 
 const AuthwallRoute = AuthwallRouteImport.update({
   id: '/_authwall',
@@ -27,27 +29,47 @@ const AuthwallIndexRoute = AuthwallIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthwallRoute,
 } as any)
+const AuthwallSidebarRoute = AuthwallSidebarRouteImport.update({
+  id: '/_sidebar',
+  getParentRoute: () => AuthwallRoute,
+} as any)
+const AuthwallSidebarMapsIndexRoute =
+  AuthwallSidebarMapsIndexRouteImport.update({
+    id: '/maps/',
+    path: '/maps/',
+    getParentRoute: () => AuthwallSidebarRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthwallIndexRoute
   '/login/': typeof LoginIndexRoute
+  '/maps/': typeof AuthwallSidebarMapsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AuthwallIndexRoute
   '/login': typeof LoginIndexRoute
+  '/maps': typeof AuthwallSidebarMapsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authwall': typeof AuthwallRouteWithChildren
+  '/_authwall/_sidebar': typeof AuthwallSidebarRouteWithChildren
   '/_authwall/': typeof AuthwallIndexRoute
   '/login/': typeof LoginIndexRoute
+  '/_authwall/_sidebar/maps/': typeof AuthwallSidebarMapsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login/'
+  fullPaths: '/' | '/login/' | '/maps/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login'
-  id: '__root__' | '/_authwall' | '/_authwall/' | '/login/'
+  to: '/' | '/login' | '/maps'
+  id:
+    | '__root__'
+    | '/_authwall'
+    | '/_authwall/_sidebar'
+    | '/_authwall/'
+    | '/login/'
+    | '/_authwall/_sidebar/maps/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -78,14 +100,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthwallIndexRouteImport
       parentRoute: typeof AuthwallRoute
     }
+    '/_authwall/_sidebar': {
+      id: '/_authwall/_sidebar'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthwallSidebarRouteImport
+      parentRoute: typeof AuthwallRoute
+    }
+    '/_authwall/_sidebar/maps/': {
+      id: '/_authwall/_sidebar/maps/'
+      path: '/maps'
+      fullPath: '/maps/'
+      preLoaderRoute: typeof AuthwallSidebarMapsIndexRouteImport
+      parentRoute: typeof AuthwallSidebarRoute
+    }
   }
 }
 
+interface AuthwallSidebarRouteChildren {
+  AuthwallSidebarMapsIndexRoute: typeof AuthwallSidebarMapsIndexRoute
+}
+
+const AuthwallSidebarRouteChildren: AuthwallSidebarRouteChildren = {
+  AuthwallSidebarMapsIndexRoute: AuthwallSidebarMapsIndexRoute,
+}
+
+const AuthwallSidebarRouteWithChildren = AuthwallSidebarRoute._addFileChildren(
+  AuthwallSidebarRouteChildren,
+)
+
 interface AuthwallRouteChildren {
+  AuthwallSidebarRoute: typeof AuthwallSidebarRouteWithChildren
   AuthwallIndexRoute: typeof AuthwallIndexRoute
 }
 
 const AuthwallRouteChildren: AuthwallRouteChildren = {
+  AuthwallSidebarRoute: AuthwallSidebarRouteWithChildren,
   AuthwallIndexRoute: AuthwallIndexRoute,
 }
 
