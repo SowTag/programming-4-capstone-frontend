@@ -31,7 +31,7 @@ export async function authenticatedFetch(
     })
 
     if (response.status === 401) {
-        await session.update({ token: undefined })
+        await session.clear()
         throw redirect({ to: '/login' })
     }
 
