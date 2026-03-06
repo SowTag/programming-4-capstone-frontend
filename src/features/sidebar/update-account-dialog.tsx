@@ -1,3 +1,10 @@
+import { useForm, useStore } from '@tanstack/react-form'
+import { AlertCircleIcon, CheckIcon } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import type { ComponentProps, FormEvent } from 'react'
+import { toast } from 'sonner'
+import { z } from 'zod'
+
 import { Alert, AlertDescription, AlertTitle } from '#/components/ui/alert'
 import { Button } from '#/components/ui/button'
 import {
@@ -18,12 +25,6 @@ import { Input } from '#/components/ui/input'
 import { Spinner } from '#/components/ui/spinner'
 import type { GenericError } from '#/lib/result'
 import { updateOwnAccount } from '#/server/account/update'
-import { useForm, useStore } from '@tanstack/react-form'
-import { AlertCircleIcon, CheckIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import type { ComponentProps, FormEvent } from 'react'
-import { toast } from 'sonner'
-import { z } from 'zod'
 
 const schema = z
   .object({
@@ -107,8 +108,8 @@ export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
         {error !== null && (
           <Alert variant={'destructive'}>
             <AlertCircleIcon />
-            <AlertTitle>{error?.title}</AlertTitle>
-            <AlertDescription>{error?.description}</AlertDescription>
+            <AlertTitle>{error.title}</AlertTitle>
+            <AlertDescription>{error.description}</AlertDescription>
           </Alert>
         )}
 
@@ -125,7 +126,7 @@ export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
                     <Input
                       id={field.name}
                       name={field.name}
-                      value={field.state.value ?? ''}
+                      value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
@@ -153,7 +154,7 @@ export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
                       id={field.name}
                       name={field.name}
                       type="password"
-                      value={field.state.value ?? ''}
+                      value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
@@ -183,7 +184,7 @@ export function UpdateProfileDialog(props: ComponentProps<typeof Dialog>) {
                       id={field.name}
                       name={field.name}
                       type="password"
-                      value={field.state.value ?? ''}
+                      value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}

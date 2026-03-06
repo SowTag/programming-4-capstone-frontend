@@ -3,7 +3,10 @@ export type AlgorithmMetadataEntry = {
   description: string
 }
 
-export const distanceModeMetadata: Record<string, AlgorithmMetadataEntry> = {
+export const distanceModeMetadata: Record<
+  string,
+  AlgorithmMetadataEntry | undefined
+> = {
   taxicab: {
     title: 'Taxicab',
     description:
@@ -11,7 +14,10 @@ export const distanceModeMetadata: Record<string, AlgorithmMetadataEntry> = {
   },
 }
 
-export const executionEngineMetadata: Record<string, AlgorithmMetadataEntry> = {
+export const executionEngineMetadata: Record<
+  string,
+  AlgorithmMetadataEntry | undefined
+> = {
   node: {
     title: 'Node.js native',
     description:
@@ -19,7 +25,10 @@ export const executionEngineMetadata: Record<string, AlgorithmMetadataEntry> = {
   },
 }
 
-export const pathfindingMetadata: Record<string, AlgorithmMetadataEntry> = {
+export const pathfindingMetadata: Record<
+  string,
+  AlgorithmMetadataEntry | undefined
+> = {
   a_star: {
     title: 'A* Search',
     description:
@@ -29,7 +38,7 @@ export const pathfindingMetadata: Record<string, AlgorithmMetadataEntry> = {
 
 export const allAlgorithmMetadata: Record<
   string,
-  Record<string, AlgorithmMetadataEntry>
+  Record<string, AlgorithmMetadataEntry | undefined> | undefined
 > = {
   distanceMode: distanceModeMetadata,
   executionEngine: executionEngineMetadata,

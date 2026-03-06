@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router'
-import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Undo2Icon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+
+import { Button } from './ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
+
 import { getRouter } from '#/router'
 
 export function NotFound() {

@@ -1,8 +1,10 @@
 import { createServerFn } from '@tanstack/react-start'
+import { z } from 'zod'
+
 import { authenticatedFetch } from '../session/authenticated-fetch'
+
 import result from '#/lib/result'
 import type { GenericError, Result } from '#/lib/result'
-import { z } from 'zod'
 
 const updateSchema = z.object({
   username: z.string().min(2).optional(),

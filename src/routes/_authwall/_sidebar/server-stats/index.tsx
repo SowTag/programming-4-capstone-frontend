@@ -1,24 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
-import { createFileRoute } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
-import { getServerStatsQuery } from '#/server/metadata/stats'
-import { Spinner } from '#/components/ui/spinner'
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '#/components/ui/empty'
-import { Button } from '#/components/ui/button'
-import { Checkbox } from '#/components/ui/checkbox'
-import { Label } from '#/components/ui/label'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-} from '#/components/ui/select'
+import { createFileRoute } from '@tanstack/react-router'
+import { formatDistanceToNow } from 'date-fns'
 import {
   ActivityIcon,
   AlertCircleIcon,
@@ -31,11 +13,30 @@ import {
   TimerIcon,
   ZapIcon,
 } from 'lucide-react'
-import { formatDistanceToNow } from 'date-fns'
-import { StatusCodesCard } from '#/features/server-stats/components/status-codes.tsx'
-import { OverviewCard } from '#/features/server-stats/components/overview-card.tsx'
+import { useCallback, useEffect, useState } from 'react'
+
+import { Button } from '#/components/ui/button'
+import { Checkbox } from '#/components/ui/checkbox'
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '#/components/ui/empty'
+import { Label } from '#/components/ui/label'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+} from '#/components/ui/select'
+import { Spinner } from '#/components/ui/spinner'
 import { EndpointTrafficCard } from '#/features/server-stats/components/endpoint-traffic.tsx'
+import { OverviewCard } from '#/features/server-stats/components/overview-card.tsx'
 import { ResponseTimesCard } from '#/features/server-stats/components/response-times-card.tsx'
+import { StatusCodesCard } from '#/features/server-stats/components/status-codes.tsx'
+import { getServerStatsQuery } from '#/server/metadata/stats'
 
 export const Route = createFileRoute('/_authwall/_sidebar/server-stats/')({
   staticData: {

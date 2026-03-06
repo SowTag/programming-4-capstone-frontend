@@ -1,6 +1,8 @@
 import { redirect } from '@tanstack/react-router'
-import { env } from '#/env'
+
 import { useAppSession } from './cookies'
+
+import { env } from '#/env'
 
 /**
  * A server-side fetch wrapper that:

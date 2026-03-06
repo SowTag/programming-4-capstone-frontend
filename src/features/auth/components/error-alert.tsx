@@ -1,12 +1,13 @@
-import {
-  Alert,
-  AlertTitle,
-  AlertDescription,
-  AlertAction,
-} from '#/components/ui/alert'
-import { Button } from '#/components/ui/button'
 import { CircleAlertIcon } from 'lucide-react'
 import type { ComponentProps } from 'react'
+
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from '#/components/ui/alert'
+import { Button } from '#/components/ui/button'
 
 export type ErrorMessage = null | {
   title: string

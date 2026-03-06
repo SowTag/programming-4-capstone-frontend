@@ -1,3 +1,6 @@
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
+
 import { Button } from '#/components/ui/button'
 import {
   Card,
@@ -17,8 +20,6 @@ import type { LoginFormData } from '#/features/auth/components/login-form'
 import { SignupForm } from '#/features/auth/components/signup-form'
 import type { SignupFormData } from '#/features/auth/components/signup-form'
 import { login, signup } from '#/server/session/auth'
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
 
 export const Route = createFileRoute('/login/')({
   component: RouteComponent,

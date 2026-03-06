@@ -1,37 +1,17 @@
-import { useMemo, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { toast } from 'sonner'
 import {
+  CalendarIcon,
+  ClockIcon,
+  GridIcon,
   MapIcon,
   PlusIcon,
-  GridIcon,
-  RulerIcon,
-  ClockIcon,
-  CalendarIcon,
   RefreshCwIcon,
+  RulerIcon,
   TrashIcon,
 } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { toast } from 'sonner'
 
-import { Button } from '#/components/ui/button'
-import { Input } from '#/components/ui/input'
-import { Badge } from '#/components/ui/badge'
-import { Spinner } from '#/components/ui/spinner'
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from '#/components/ui/card'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#/components/ui/dialog'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -43,14 +23,34 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '#/components/ui/alert-dialog'
-import { Field, FieldLabel, FieldError } from '#/components/ui/field'
+import { Badge } from '#/components/ui/badge'
+import { Button } from '#/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '#/components/ui/card'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '#/components/ui/dialog'
 import {
   Empty,
+  EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-  EmptyDescription,
 } from '#/components/ui/empty'
+import { Field, FieldError, FieldLabel } from '#/components/ui/field'
+import { Input } from '#/components/ui/input'
+import { Spinner } from '#/components/ui/spinner'
 import {
   Tooltip,
   TooltipContent,

@@ -1,3 +1,22 @@
+import { queryOptions, useQuery } from '@tanstack/react-query'
+import {
+  Link,
+  Outlet,
+  createFileRoute,
+  useMatchRoute,
+  useMatches,
+} from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+import {
+  ChartLineIcon,
+  CircleIcon,
+  CpuIcon,
+  FileCodeIcon,
+  MapIcon,
+  RouteIcon,
+} from 'lucide-react'
+
+import { Separator } from '#/components/ui/separator'
 import {
   Sidebar,
   SidebarContent,
@@ -12,26 +31,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '#/components/ui/sidebar'
-import { Separator } from '#/components/ui/separator'
 import { CurrentUserSidebarFooter } from '#/features/sidebar/current-user-footer'
 import { authenticatedFetch } from '#/server/session/authenticated-fetch'
-import { queryOptions, useQuery } from '@tanstack/react-query'
-import {
-  createFileRoute,
-  Link,
-  Outlet,
-  useMatchRoute,
-  useMatches,
-} from '@tanstack/react-router'
-import { createServerFn } from '@tanstack/react-start'
-import {
-  ChartLineIcon,
-  CircleIcon,
-  CpuIcon,
-  FileCodeIcon,
-  MapIcon,
-  RouteIcon,
-} from 'lucide-react'
 
 export const Route = createFileRoute('/_authwall/_sidebar')({
   beforeLoad: async (c) => {
@@ -63,7 +64,7 @@ function SidebarLayout() {
   const pageTitle = [...matches]
     .reverse()
     .find((m) => (m.staticData as { title?: string }).title)
-  const title = (pageTitle?.staticData as { title?: string })?.title
+  const title = (pageTitle?.staticData as { title?: string }).title
 
   const groups = [
     {

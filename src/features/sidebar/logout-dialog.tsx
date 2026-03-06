@@ -1,3 +1,8 @@
+import { useNavigate } from '@tanstack/react-router'
+import { AlertCircleIcon } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import type { ComponentProps } from 'react'
+
 import { Alert, AlertDescription, AlertTitle } from '#/components/ui/alert'
 import {
   AlertDialog,
@@ -12,10 +17,6 @@ import {
 import { Spinner } from '#/components/ui/spinner'
 import type { GenericError } from '#/lib/result'
 import { logout } from '#/server/account/logout'
-import { useNavigate } from '@tanstack/react-router'
-import { AlertCircleIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import type { ComponentProps } from 'react'
 
 export function LogoutDialog(props: ComponentProps<typeof AlertDialog>) {
   const [isLoggingOut, setIsLoggingOut] = useState(false)
@@ -39,11 +40,11 @@ export function LogoutDialog(props: ComponentProps<typeof AlertDialog>) {
 
       if (result.ok) return navigate({ to: '/login' })
       else setError(result.error)
-    } catch (error) {
-      console.error('Failed to log out:', error)
+    } catch (err) {
+      console.error('Failed to log out:', err)
       setError({
         title: 'Unexpected error',
-        description: `Something unexpected happened while trying to log out: ${error}`,
+        description: `Something unexpected happened while trying to log out: ${err}`,
       })
     } finally {
       setIsLoggingOut(false)
@@ -63,8 +64,8 @@ export function LogoutDialog(props: ComponentProps<typeof AlertDialog>) {
         {error !== null && (
           <Alert variant={'destructive'}>
             <AlertCircleIcon />
-            <AlertTitle>{error?.title}</AlertTitle>
-            <AlertDescription>{error?.description}</AlertDescription>
+            <AlertTitle>{error.title}</AlertTitle>
+            <AlertDescription>{error.description}</AlertDescription>
           </Alert>
         )}
         <AlertDialogFooter>

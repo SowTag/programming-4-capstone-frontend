@@ -1,5 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
+
 import { authenticatedFetch } from '../session/authenticated-fetch'
+
 import result from '#/lib/result'
 import type { GenericError, Result } from '#/lib/result'
 

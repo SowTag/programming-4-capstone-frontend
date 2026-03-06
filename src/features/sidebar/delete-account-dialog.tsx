@@ -1,3 +1,8 @@
+import { useNavigate } from '@tanstack/react-router'
+import { AlertCircleIcon } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import type { ComponentProps } from 'react'
+
 import { Alert, AlertDescription, AlertTitle } from '#/components/ui/alert'
 import {
   AlertDialog,
@@ -12,11 +17,6 @@ import {
 import { Spinner } from '#/components/ui/spinner'
 import type { GenericError } from '#/lib/result'
 import { deleteOwnAccount } from '#/server/account/delete'
-import { useNavigate } from '@tanstack/react-router'
-import { AlertCircleIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import type { ComponentProps } from 'react'
-import { toast, Toaster } from 'sonner'
 
 export function DeleteAccountDialog(props: ComponentProps<typeof AlertDialog>) {
   const [wait, setWait] = useState(5)
@@ -51,11 +51,11 @@ export function DeleteAccountDialog(props: ComponentProps<typeof AlertDialog>) {
 
       if (result.ok) return navigate({ to: '/' })
       else setError(result.error)
-    } catch (error) {
-      console.error('Failed to delete account:', error)
+    } catch (err) {
+      console.error('Failed to delete account:', err)
       setError({
         title: 'Unexpected error',
-        description: `Something unexpected happened while trying to delete your account: ${error}`,
+        description: `Something unexpected happened while trying to delete your account: ${err}`,
       })
     } finally {
       setIsDeleting(false)
@@ -75,8 +75,8 @@ export function DeleteAccountDialog(props: ComponentProps<typeof AlertDialog>) {
         {error !== null && (
           <Alert variant={'destructive'}>
             <AlertCircleIcon />
-            <AlertTitle>{error?.title}</AlertTitle>
-            <AlertDescription>{error?.description}</AlertDescription>
+            <AlertTitle>{error.title}</AlertTitle>
+            <AlertDescription>{error.description}</AlertDescription>
           </Alert>
         )}
         <AlertDialogFooter>

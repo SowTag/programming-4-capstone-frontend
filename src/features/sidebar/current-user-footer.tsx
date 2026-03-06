@@ -1,12 +1,24 @@
+import {
+  ChevronsUpDownIcon,
+  LogOutIcon,
+  PencilIcon,
+  TrashIcon,
+} from 'lucide-react'
+import { useState } from 'react'
+
+import { DeleteAccountDialog } from './delete-account-dialog'
+import { LogoutDialog } from './logout-dialog'
+import { UpdateProfileDialog } from './update-account-dialog'
+
 import { Avatar, AvatarFallback } from '#/components/ui/avatar'
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuGroup,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from '#/components/ui/dropdown-menu'
 import { Separator } from '#/components/ui/separator'
 import {
@@ -15,16 +27,6 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '#/components/ui/sidebar'
-import {
-  ChevronsUpDownIcon,
-  LogOutIcon,
-  PencilIcon,
-  TrashIcon,
-} from 'lucide-react'
-import { UpdateProfileDialog } from './update-account-dialog'
-import { useState } from 'react'
-import { LogoutDialog } from './logout-dialog'
-import { DeleteAccountDialog } from './delete-account-dialog'
 
 type CurrentDialog = null | 'update-profile' | 'logout' | 'delete-account'
 

@@ -3,18 +3,21 @@ type Success<T> = {
   value: T
 }
 
-type Failure<E> = {
+type Failure<TError> = {
   ok: false
-  error: E
+  error: TError
 }
 
-export type Result<T, E> = Success<T> | Failure<E>
+export type Result<T, TError> = Success<T> | Failure<TError>
 
 const ok = <T>(value: T): Result<T, never> => ({ ok: true, value })
-const fail = <E>(error: E): Result<never, E> => ({ ok: false, error })
+const fail = <TError>(error: TError): Result<never, TError> => ({
+  ok: false,
+  error,
+})
 
-export async function unwrapResult<T, E extends GenericError>(
-  promise: Promise<Result<T, E>>,
+export async function unwrapResult<T, TError extends GenericError>(
+  promise: Promise<Result<T, TError>>,
 ): Promise<T> {
   const res = await promise
   if (!res.ok) throw new Error(res.error.description)

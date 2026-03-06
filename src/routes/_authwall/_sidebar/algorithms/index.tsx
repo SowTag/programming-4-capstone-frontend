@@ -1,8 +1,14 @@
-import { getAlgorithmsMetadataQuery } from '#/server/algorithms/metadata'
-import { Toaster } from '#/components/ui/sonner'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { getAlgorithmInfo } from '#/lib/algorithm-metadata'
+import {
+  AlertCircleIcon,
+  CalculatorIcon,
+  CpuIcon,
+  RefreshCwIcon,
+  RouteIcon,
+} from 'lucide-react'
+
+import { Button } from '#/components/ui/button'
 import {
   Card,
   CardContent,
@@ -10,7 +16,6 @@ import {
   CardHeader,
   CardTitle,
 } from '#/components/ui/card'
-import { Spinner } from '#/components/ui/spinner'
 import {
   Empty,
   EmptyDescription,
@@ -18,14 +23,10 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '#/components/ui/empty'
-import {
-  CpuIcon,
-  RouteIcon,
-  CalculatorIcon,
-  AlertCircleIcon,
-  RefreshCwIcon,
-} from 'lucide-react'
-import { Button } from '#/components/ui/button'
+import { Toaster } from '#/components/ui/sonner'
+import { Spinner } from '#/components/ui/spinner'
+import { getAlgorithmInfo } from '#/lib/algorithm-metadata'
+import { getAlgorithmsMetadataQuery } from '#/server/algorithms/metadata'
 
 export const Route = createFileRoute('/_authwall/_sidebar/algorithms/')({
   staticData: { title: 'Algorithms' },

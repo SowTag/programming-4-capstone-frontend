@@ -1,9 +1,11 @@
-import { FieldGroup } from '#/components/ui/field'
 import { useForm } from '@tanstack/react-form'
 import type { ComponentProps, SubmitEvent } from 'react'
 import z from 'zod'
-import { UsernameInput } from './username-input'
+
 import { PasswordInput } from './password-input'
+import { UsernameInput } from './username-input'
+
+import { FieldGroup } from '#/components/ui/field'
 
 const baseSchema = z.object({
   username: z.string().min(2, 'Username must be at least 2 characters'),

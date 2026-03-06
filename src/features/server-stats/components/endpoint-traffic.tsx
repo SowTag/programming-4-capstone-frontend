@@ -1,3 +1,5 @@
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts'
+
 import {
   Card,
   CardContent,
@@ -6,13 +8,11 @@ import {
   CardTitle,
 } from '#/components/ui/card.tsx'
 import {
-  
   ChartContainer,
   ChartTooltip,
-  ChartTooltipContent
+  ChartTooltipContent,
 } from '#/components/ui/chart.tsx'
-import type {ChartConfig} from '#/components/ui/chart.tsx';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts'
+import type { ChartConfig } from '#/components/ui/chart.tsx'
 
 export function EndpointTrafficCard({
   endpointCounts,

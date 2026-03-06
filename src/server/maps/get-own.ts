@@ -1,9 +1,11 @@
+import { queryOptions } from '@tanstack/react-query'
 import { createServerFn } from '@tanstack/react-start'
+
 import { authenticatedFetch } from '../session/authenticated-fetch'
+import type { MapList } from '../types/maps'
+
 import result, { unwrapResult } from '#/lib/result'
 import type { GenericError, Result } from '#/lib/result'
-import type { MapList } from '../types/maps'
-import { queryOptions } from '@tanstack/react-query'
 
 export const getOwnMaps = createServerFn({ method: 'GET' }).handler(
   async (): Promise<Result<MapList[], GenericError>> => {

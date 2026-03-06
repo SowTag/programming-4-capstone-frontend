@@ -1,16 +1,18 @@
-import { Field, FieldError, FieldLabel } from '#/components/ui/field'
-import { Input } from '#/components/ui/input'
 import { useStore } from '@tanstack/react-form'
 import type { AnyFieldApi } from '@tanstack/react-form'
-import { EyeOff, Eye } from 'lucide-react'
+import { Eye, EyeOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
+
 import { calculatePasswordEntropy } from './auth-form-utils'
+import { EntropyHoverCard } from './entropy-hovercard'
+
+import { Field, FieldError, FieldLabel } from '#/components/ui/field'
+import { Input } from '#/components/ui/input'
 import {
   Progress,
   ProgressLabel,
   ProgressValue,
 } from '#/components/ui/progress'
-import { EntropyHoverCard } from './entropy-hovercard'
 
 export function PasswordInput({
   field,

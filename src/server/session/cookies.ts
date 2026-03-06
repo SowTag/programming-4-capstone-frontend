@@ -1,6 +1,6 @@
-import { env } from '#/env'
-
 import { useSession } from '@tanstack/react-start/server'
+
+import { env } from '#/env'
 
 export type SessionData = {
   token?: string

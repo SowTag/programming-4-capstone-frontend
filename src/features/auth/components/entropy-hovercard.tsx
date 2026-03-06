@@ -1,9 +1,10 @@
+import { InfoIcon } from 'lucide-react'
+
 import {
   HoverCard,
-  HoverCardTrigger,
   HoverCardContent,
+  HoverCardTrigger,
 } from '#/components/ui/hover-card'
-import { InfoIcon } from 'lucide-react'
 
 export function EntropyHoverCard() {
   return (

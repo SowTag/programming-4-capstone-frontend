@@ -1,6 +1,7 @@
-import { createServerFn } from '@tanstack/react-start'
-import { useAppSession } from './cookies'
 import { redirect } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+
+import { useAppSession } from './cookies'
 
 export const ensureSession = createServerFn({ method: 'GET' }).handler(
   async () => {

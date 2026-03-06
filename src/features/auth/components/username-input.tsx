@@ -1,10 +1,12 @@
-import { Button } from '#/components/ui/button'
-import { Field, FieldError, FieldLabel } from '#/components/ui/field'
-import { Input } from '#/components/ui/input'
 import { useStore } from '@tanstack/react-form'
 import type { AnyFieldApi } from '@tanstack/react-form'
 import { ShuffleIcon } from 'lucide-react'
+
 import { generateRandomUsername } from './auth-form-utils'
+
+import { Button } from '#/components/ui/button'
+import { Field, FieldError, FieldLabel } from '#/components/ui/field'
+import { Input } from '#/components/ui/input'
 
 export function UsernameInput({
   field,
