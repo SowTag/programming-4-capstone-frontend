@@ -1,11 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { authenticatedFetch } from '../session/authenticated-fetch'
-import result, {
-  unwrapResult
-
-
-} from '#/lib/result'
-import type { GenericError, Result } from '#/lib/result';
+import result, { unwrapResult } from '#/lib/result'
+import type { GenericError, Result } from '#/lib/result'
 import { queryOptions } from '@tanstack/react-query'
 
 export type AlgorithmsMetadataResponse = {

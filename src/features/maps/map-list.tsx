@@ -272,7 +272,8 @@ function MapCard({ map }: { map: MapListType }) {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete Map</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete &quot;{map.name}&quot;? This action cannot be undone.
+              Are you sure you want to delete &quot;{map.name}&quot;? This
+              action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
